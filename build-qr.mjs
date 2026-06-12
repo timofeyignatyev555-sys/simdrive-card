@@ -49,3 +49,16 @@ console.log(`output/qr-page.png  -> ${PAGE_URL}`);
 
 await QRCode.toFile("output/qr-vcard.png", vcard, opts);
 console.log(`output/qr-vcard.png -> embedded vCard (${vcard.length} chars, works fully offline)`);
+
+// Compact SVG of the same vCard QR, for inlining into index.html's
+// QR overlay. If the contact data changes, re-run this script and
+// paste the new SVG over the one inside <div class="qr-box"> there.
+const svg = await QRCode.toString(vcard, {
+  type: "svg",
+  errorCorrectionLevel: "M",
+  margin: 0,
+  color: { dark: "#000000", light: "#ffffff" },
+});
+const { writeFileSync } = await import("node:fs");
+writeFileSync("output/qr-vcard.svg", svg);
+console.log("output/qr-vcard.svg -> inline-able SVG of the vCard QR");

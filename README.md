@@ -11,8 +11,11 @@ Single-file digital business card for trade-show networking, plus two QR codes.
 | `output/qr-vcard.png` | 1200×1200 QR encoding the full vCard. **Offline fallback** — scanning it saves the contact with no internet at all. |
 | `build-qr.mjs` | Regenerates both QRs. Edit `PAGE_URL` at the top, then `node build-qr.mjs`. |
 
-> The vCard contact data lives in **two places** that must stay in sync if you ever
-> edit it: the `CONTACT` object in `index.html` and the one in `build-qr.mjs`.
+> The vCard contact data lives in **three places** that must stay in sync if you
+> ever edit it: the `CONTACT` object in `index.html`, the one in `build-qr.mjs`,
+> and the inline QR SVG in `index.html`'s overlay (regenerate with
+> `node build-qr.mjs`, then paste `output/qr-vcard.svg` over the SVG inside
+> `<div class="qr-box">`).
 
 ## Hosting — Option A: GitHub Pages (recommended — you already use it for IronForge)
 

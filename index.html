@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Defense-in-depth: this CSP blocks ALL network loads (images, fonts, fetch,
+     frames, media). Only the inline style/script below may run. Anchor-tag
+     downloads (the vCard Blob) are not fetch directives, so they still work. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Tim Ignatyev — Sim Drive Performance</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --surface: #14171c;
+    --line: #262b33;
+    --text: #f4f5f7;
+    --muted: #9aa3af;
+    --red: #c0392b;
+    --red-bright: #e04a3a;
+    --gold: #d4af6a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 24px 24px;
+    text-align: center;
+  }
+  .stripe {
+    height: 4px;
+    width: 64px;
+    margin: 0 auto 20px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--red) 0 70%, var(--gold) 70% 100%);
+  }
+  .monogram {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--gold);
+  }
+  h1 { font-size: clamp(24px, 6vw, 28px); font-weight: 800; letter-spacing: 0.3px; }
+  .biz { font-size: 17px; font-weight: 600; color: var(--gold); margin-top: 2px; text-transform: uppercase; letter-spacing: 1.5px; }
+  .title { font-size: 15px; color: var(--muted); margin-top: 2px; margin-bottom: 20px; }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 14px;
+    margin-bottom: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+    transition: border-color 200ms, background-color 200ms;
+  }
+  .contact-row:hover { border-color: var(--gold); }
+  .contact-row svg { flex: none; width: 20px; height: 20px; stroke: var(--gold); }
+  .contact-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 50px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 200ms, border-color 200ms;
+  }
+  .btn svg { width: 20px; height: 20px; }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    margin-top: 6px;
+    font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--red-bright); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+    margin-top: 10px;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-secondary:hover svg { stroke: var(--gold); }
+  .btn-secondary svg { stroke: var(--text); transition: stroke 200ms; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .saved-note {
+    font-size: 14px;
+    color: var(--gold);
+    margin-top: 10px;
+    min-height: 21px;
+    visibility: hidden;
+  }
+  .saved-note.show { visibility: visible; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media (max-height: 620px) {
+    .monogram { display: none; }
+    .card { padding-top: 22px; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="monogram" aria-hidden="true">SD</div>
+    <h1>Tim Ignatyev</h1>
+    <p class="biz">Sim Drive Performance</p>
+    <p class="title">Owner</p>
+
+    <a class="contact-row" href="mailto:tim@simdriveperformance.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+      <span>tim@simdriveperformance.com</span>
+    </a>
+
+    <a class="contact-row" href="tel:+19526495710">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>(952) 649-5710</span>
+    </a>
+
+    <button id="save-contact" class="btn btn-primary" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      Add to Contacts
+    </button>
+    <p id="saved-note" class="saved-note" role="status">Contact file downloaded — open it to save.</p>
+
+    <a class="btn btn-secondary" href="https://simdriveperformance.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      Visit the Store
+    </a>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  // ===== CONTACT DATA — single source of truth for the vCard =====
+  var CONTACT = {
+    firstName: "Tim",
+    lastName: "Ignatyev",
+    org: "Sim Drive Performance",
+    title: "Owner",
+    email: "tim@simdriveperformance.com",
+    phone: "+19526495710",
+    url: "https://simdriveperformance.com"
+  };
+
+  function buildVCard(c) {
+    return [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:" + c.lastName + ";" + c.firstName + ";;;",
+      "FN:" + c.firstName + " " + c.lastName,
+      "ORG:" + c.org,
+      "TITLE:" + c.title,
+      "TEL;TYPE=CELL,VOICE:" + c.phone,
+      "EMAIL;TYPE=INTERNET:" + c.email,
+      "URL:" + c.url,
+      "END:VCARD"
+    ].join("\r\n") + "\r\n";
+  }
+
+  document.getElementById("save-contact").addEventListener("click", function () {
+    var blob = new Blob([buildVCard(CONTACT)], { type: "text/vcard;charset=utf-8" });
+    var blobUrl = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = "Tim-Ignatyev-Sim-Drive-Performance.vcf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(blobUrl);
+    document.getElementById("saved-note").classList.add("show");
+  });
+})();
+</script>
+</body>
+</html>

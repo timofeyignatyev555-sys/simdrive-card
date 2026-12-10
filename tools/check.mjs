@@ -137,7 +137,7 @@ export async function runCheck({ quiet = false } = {}) {
       const t = fs.readFileSync(f, 'utf8');
       for (const re of ESTIMATE_PATTERNS) if (re.test(t)) err(`VRX estimate pattern ${re} found in ${path.relative(ROOT, f)} (build without --with-vrx-estimates)`);
     }
-  } else warn('catalog was built WITH VRX estimates: do not commit showroom/catalog.json in this state');
+  } else warn('catalog has VRX 2024 estimates (Tim\'s go, Dec 10 2026: shown as Estimated, the quote gives the actual amount). Build without --with-vrx-estimates to go back to Quote only.');
 
   // ---- media budget and report
   const all = [];

@@ -237,7 +237,7 @@
   function renderBase(base, keepScroll) {
     if (base === "home") renderHome(); else renderBrand(brandById(base));
     state.base = base;
-    if (!keepScroll) window.scrollTo(0, 0);
+    if (!keepScroll) { if (lockY !== null) lockY = 0; else window.scrollTo(0, 0); }
   }
 
   /* ---------- model sheet ---------- */
@@ -534,19 +534,38 @@
   }
 
   /* ---------- layer plumbing ---------- */
+  // One page scrolls at a time (Tim, Dec 10: on phones the model sheet and the page under it
+  // both scrolled). The page under a layer is pinned in place (body fixed at its scroll
+  // position) so iOS and Android cannot scroll it or collapse their toolbars, then put back.
+  var lockY = null;
+  function lockScroll() {
+    if (lockY !== null) return;
+    lockY = window.scrollY;
+    var b = document.body.style;
+    b.position = "fixed"; b.top = -lockY + "px"; b.left = "0"; b.right = "0"; b.width = "100%"; b.overflow = "hidden";
+  }
+  function unlockScroll() {
+    if (lockY === null) return;
+    var y = lockY, b = document.body.style;
+    lockY = null;
+    b.position = ""; b.top = ""; b.left = ""; b.right = ""; b.width = ""; b.overflow = "";
+    window.scrollTo(0, y);
+  }
   function showLayer(html, kind) {
     if ($layer.hidden) state.lastFocus = document.activeElement;
     $layer.innerHTML = html;
     $layer.hidden = false;
     $layer.setAttribute("data-kind", kind);
-    document.body.style.overflow = "hidden";
+    document.documentElement.setAttribute("data-layer", kind);
+    lockScroll();
     var dlg = $layer.querySelector("[role=dialog]");
     if (dlg) { dlg.setAttribute("tabindex", "-1"); dlg.focus({ preventScroll: true }); }
   }
   function hideLayer() {
     $layer.hidden = true;
     $layer.innerHTML = "";
-    document.body.style.overflow = "";
+    document.documentElement.removeAttribute("data-layer");
+    unlockScroll();
     if (state.lastFocus && document.contains(state.lastFocus)) state.lastFocus.focus({ preventScroll: true });
   }
   function baseHash() { return state.base && state.base !== "home" ? "#/" + state.base : "#/"; }

@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-09",
-  "vrxEstimates": false,
+  "vrxEstimates": true,
   "store": {
     "domain": "simdriveperformance.com",
     "storefrontApi": "https://simdriveperformance.com/api/2025-07/graphql.json"
@@ -97,7 +97,10 @@
             "Quote only"
           ],
           "price": {
-            "mode": "quote"
+            "mode": "estimate",
+            "amount": 44095,
+            "label": "Estimated from",
+            "note": "An estimate from VRX's 2024 list price, not today's price. Freight and installation are quoted separately, and your written quote gives the actual amount."
           },
           "tile": {
             "type": "image",
@@ -248,7 +251,10 @@
               "id": "entry",
               "name": "Entry",
               "price": {
-                "mode": "quote"
+                "mode": "estimate",
+                "amount": 44095,
+                "label": "Estimated",
+                "note": "An estimate from VRX's 2024 list price, not today's price. Freight and installation are quoted separately, and your written quote gives the actual amount."
               },
               "storeUrl": "https://simdriveperformance.com/pages/vrx-racing#quote",
               "line": "1.5 in actuators. Fanatec ClubSport DD+ with GT rim and paddles. Fanatec ClubSport V3 pedals. Performance PC. Single 49 in ultrawide display.",
@@ -259,7 +265,10 @@
               "id": "mid",
               "name": "Mid",
               "price": {
-                "mode": "quote"
+                "mode": "estimate",
+                "amount": 52970,
+                "label": "Estimated",
+                "note": "An estimate from VRX's 2024 list price, not today's price. Freight and installation are quoted separately, and your written quote gives the actual amount."
               },
               "storeUrl": "https://simdriveperformance.com/pages/vrx-racing#quote",
               "line": "1.5 in actuators. Simucube PRO steering with GT rim. Fanatec ClubSport V3 pedals. Triple 55 in displays.",
@@ -270,7 +279,10 @@
               "id": "high-end",
               "name": "High-End",
               "price": {
-                "mode": "quote"
+                "mode": "estimate",
+                "amount": 94495,
+                "label": "Estimated",
+                "note": "An estimate from VRX's 2024 list price, not today's price. Freight and installation are quoted separately, and your written quote gives the actual amount."
               },
               "storeUrl": "https://simdriveperformance.com/pages/vrx-racing#quote",
               "line": "6 in actuators. Simucube Ultimate with GT rim. Tilton hydraulic pedals. Triple 55 in displays with VR. BDH active shifter.",
@@ -379,6 +391,11 @@
                 "label": "Flight",
                 "value": "Flight and racing software package with the flight add-on",
                 "source": "store:/pages/vrx-racing (read 2026-12-09)"
+              },
+              {
+                "label": "Estimated license cost",
+                "value": "iRacing commercial about $2,095 per simulator per year. Assetto Corsa commercial lifetime about $1,500 per simulator, or $4,450 for PRO. An estimate from VRX's 2024 list price, not today's price; your written quote gives the actual amount.",
+                "source": "VRX 2024 product list (Full Products Price and Options List, UPGRADES 2024 rev2)"
               }
             ],
             "included": [
@@ -621,6 +638,11 @@
                 "label": "License terms",
                 "value": "iRacing renews yearly after the first year. Assetto Corsa is lifetime with yearly venue management. Every station, spectator screen and admin station needs its own license; the first year is included with the room.",
                 "source": "store:/pages/vrx-race-room (read 2026-12-09)"
+              },
+              {
+                "label": "Estimated license cost",
+                "value": "iRacing commercial about $2,095 per simulator per year. Assetto Corsa commercial lifetime about $1,500 per simulator, or $4,450 for PRO. An estimate from VRX's 2024 list price, not today's price; your written quote gives the actual amount.",
+                "source": "VRX 2024 product list (Full Products Price and Options List, UPGRADES 2024 rev2)"
               }
             ],
             "included": [
@@ -811,6 +833,11 @@
                 "label": "License terms",
                 "value": "iRacing renews yearly after the first year. Assetto Corsa is lifetime with yearly venue management. Every station, spectator screen and admin station needs its own license; the first year is included with the room.",
                 "source": "store:/pages/vrx-race-room (read 2026-12-09)"
+              },
+              {
+                "label": "Estimated license cost",
+                "value": "iRacing commercial about $2,095 per simulator per year. Assetto Corsa commercial lifetime about $1,500 per simulator, or $4,450 for PRO. An estimate from VRX's 2024 list price, not today's price; your written quote gives the actual amount.",
+                "source": "VRX 2024 product list (Full Products Price and Options List, UPGRADES 2024 rev2)"
               }
             ],
             "included": [
@@ -995,6 +1022,11 @@
                 "label": "Licenses",
                 "value": "iRacing (renewed yearly after the first year) or Assetto Corsa lifetime with yearly venue management. Every station, spectator screen and admin station needs its own license; the first year is included with the room.",
                 "source": "store:/pages/vrx-race-room (read 2026-12-09)"
+              },
+              {
+                "label": "Estimated license cost",
+                "value": "iRacing commercial about $2,095 per simulator per year. Assetto Corsa commercial lifetime about $1,500 per simulator, or $4,450 for PRO. An estimate from VRX's 2024 list price, not today's price; your written quote gives the actual amount.",
+                "source": "VRX 2024 product list (Full Products Price and Options List, UPGRADES 2024 rev2)"
               }
             ],
             "included": [],
@@ -1030,7 +1062,10 @@
             "Quote only"
           ],
           "price": {
-            "mode": "quote"
+            "mode": "estimate",
+            "amount": 8085,
+            "label": "Estimated add-on",
+            "note": "An estimate from VRX's 2024 list price, not today's price. Freight and installation are quoted separately, and your written quote gives the actual amount."
           },
           "tile": {
             "type": "image",

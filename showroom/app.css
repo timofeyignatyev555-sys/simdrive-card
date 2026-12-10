@@ -100,7 +100,12 @@ details.more[open] summary { margin-bottom: 14px; }
 .foot-small { font-size: 0.8125rem; margin-top: 16px !important; max-width: 46rem; }
 
 /* Layer: sheets and dialogs */
-.layer { position: fixed; inset: 0; z-index: 40; }
+.layer { position: fixed; inset: 0; z-index: 40; height: 100%; }
+/* Phones and tablets: the model sheet fills the screen, so the page under it is hidden
+   outright; nothing of the previous page can show or scroll at the bottom. */
+@media (max-width: 899px) {
+  html[data-layer="model"] body > :not(#layer):not(#toast) { visibility: hidden; }
+}
 .scrim { position: absolute; inset: 0; background: var(--scrim); animation: fade 200ms ease both; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { transform: translateY(28px); opacity: 0; } }

@@ -290,7 +290,7 @@ async function main() {
         const I = est.items;
         specs.software.push({
           label: 'Estimated license cost',
-          value: `iRacing commercial about ${fmtUsd(I['iracing-commercial'].amount)} per simulator per year. Assetto Corsa commercial lifetime about ${fmtUsd(I['ac-commercial-lifetime'].amount)} per simulator, or ${fmtUsd(I['ac-commercial-pro-lifetime'].amount)} for PRO. ${est.note}`,
+          value: `iRacing commercial about ${fmtUsd(I['iracing-commercial'].amount)} per simulator per year. Assetto Corsa commercial lifetime about ${fmtUsd(I['ac-commercial-lifetime'].amount)} per simulator, or ${fmtUsd(I['ac-commercial-pro-lifetime'].amount)} for PRO. An estimate from VRX's 2024 list price, not today's price; your written quote gives the actual amount.`,
           source: est.source,
         });
       }
@@ -355,7 +355,7 @@ async function main() {
   for (const f of walk(MEDIA)) if (!used.has(path.resolve(f))) { fs.unlinkSync(f); pruned++; }
   const rmEmpty = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) rmEmpty(path.join(d, e.name)); if (d !== MEDIA && !fs.readdirSync(d).length) fs.rmdirSync(d); };
   if (fs.existsSync(MEDIA)) rmEmpty(MEDIA);
-  console.log(`    wrote showroom/catalog.json (${withEst ? 'WITH VRX estimates: do not commit' : 'quote-only VRX'}), pruned ${pruned} old media files, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.log(`    wrote showroom/catalog.json (${withEst ? 'WITH VRX 2024 estimates (live since Tim\'s go, Dec 10 2026)' : 'quote-only VRX'}), pruned ${pruned} old media files, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 
   if (!args.has('--no-check')) {
     console.log('4/4 check');

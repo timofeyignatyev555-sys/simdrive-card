@@ -26,7 +26,7 @@ No trackers, no backend, no cookies. Works offline after the first visit (servic
 
 ```
 node tools/build-card.mjs        # tim.vcf, QR codes (read back to prove they scan), icons, iPhone lock screen in output/
-node tools/build-catalog.mjs     # photos + catalog.json  (add --with-vrx-estimates ONLY after Tim's go, see below)
+node tools/build-catalog.mjs --with-vrx-estimates   # photos + catalog.json; the live site uses the flag since Dec 10 2026, see below
 node tools/check.mjs             # fails on missing photos/alt text, em dashes, "maker", VRX numbers, DOF Pro weight
 node tools/build-sw.mjs          # service worker, run LAST (it hashes everything it precaches)
 node tools/shoot.mjs <plan.json> # optional: local server + headless Chrome screenshots into .tmp/shots
@@ -44,7 +44,7 @@ Edit `card/contact.json`, update the same values in `index.html` (the build stop
 
 ## VRX prices (MAP risk)
 
-VRX's MAP policy is zero tolerance on public channels. The VRX 2024 list figures live only in `_private/vrx-estimates.json` (never committed). The default build shows "Quote only" for every VRX model. `--with-vrx-estimates` writes "Estimated $X" into the public catalog: use it only after Tim decides (ideally with VRX's written OK).
+VRX's MAP policy is zero tolerance on public channels. The VRX 2024 list figures live only in `_private/vrx-estimates.json` (never committed). The default build shows "Quote only" for every VRX model. `--with-vrx-estimates` writes "Estimated $X" into the public catalog. **Tim decided on Dec 10, 2026 to show them** ("go based off of 2024 price list for vrx but ... show that its estimated and not actual. only by quote where theyll still get real amount"), so the live build uses the flag: iMotion Entry/Mid/High-End, the mobile platform and the license costs show as estimates from the 2024 list, and RaceRooms stay "Quote only" (the 2024 list has no RaceRoom price). If VRX objects, rebuild without the flag, then `node tools/build-sw.mjs`, commit and push: every VRX price goes back to "Quote only".
 
 ## Publish
 

@@ -4,10 +4,10 @@
   "use strict";
 
   var CONTACT = {
-    name: "Tim Ignatyev",
+    name: "SimDrive Performance",
     phone: "+19526495710",
     phoneShown: "(952) 649-5710",
-    email: "tim@simdriveperformance.com",
+    email: "support@simdriveperformance.com",
     store: "https://simdriveperformance.com",
     vcf: "../tim.vcf"
   };
@@ -105,7 +105,7 @@
       var live = state.prices[p.handle];
       var fresh = live && (Date.now() - state.pricesAt) < PRICE_TTL_MS * 4;
       if (live && fresh && live.amount) {
-        if (live.available === false) return { compact: "Out of stock today", label: "Today", value: "Out of stock today", note: "Ask Tim when it is back.", handle: p.handle };
+        if (live.available === false) return { compact: "Out of stock today", label: "Today", value: "Out of stock today", note: "Ask us when it is back.", handle: p.handle };
         return { compact: money(live.amount), label: "Today's price", value: money(live.amount), note: "", handle: p.handle };
       }
       return { compact: money(p.fallback), label: "Price as of " + shortDate(p.asOf), value: money(p.fallback), note: "Today's price shows when you are online.", handle: p.handle };
@@ -226,7 +226,7 @@
           '<div class="tile-grid">' + g.items.map(function (m) { return tile(b, m); }).join("") + "</div></section>";
       }).join("") +
       (shown.length ? "" : '<p class="empty">No ' + esc(b.name) + " model is listed " + esc(filterLabel(state.filter).toLowerCase()) + ".</p>") +
-      (askRest.length ? '<details class="more"><summary>Home models. Thinking of one for a venue? Ask Tim first.</summary><div class="tile-grid">' +
+      (askRest.length ? '<details class="more"><summary>Home models. Thinking of one for a venue? Ask us first.</summary><div class="tile-grid">' +
         askRest.map(function (m) { return tile(b, m); }).join("") + "</div></details>" : "") +
       (b.disclaimer ? '<p class="brand-note">' + esc(b.disclaimer) + "</p>" : "") +
       (b.storeUrl ? '<p class="brand-store"><a href="' + esc(b.storeUrl) + '" target="_blank" rel="noopener">All ' + esc(b.name) + " in the SimDrive store</a></p>" : "");
@@ -265,7 +265,7 @@
       return '<div class="spec-group"><h4>' + esc(g.label) + "</h4>" + body + "</div>";
     }).join("") +
       (retail
-        ? '<p class="spec-foot">From the brand\'s published specs and the SimDrive store. Ask Tim about anything not listed.</p>'
+        ? '<p class="spec-foot">From the brand\'s published specs and the SimDrive store. Ask us about anything not listed.</p>'
         : '<p class="spec-foot">From the brand\'s published specs. Configurations, lead times and anything marked "Confirmed in your quote" are set in writing before you order.</p>') + "</section>";
   }
   function inList(b, m) { return state.list.some(function (x) { return x.b === b.id && x.m === m.id; }); }
@@ -309,7 +309,7 @@
       '<div class="variant-info" data-slot="vinfo"></div>' +
       '<div class="price" data-slot="price"></div>' +
       '<div class="actions">' +
-      '<button class="btn btn-primary" type="button" data-ask>Ask Tim about this</button>' +
+      '<button class="btn btn-primary" type="button" data-ask>Ask about this model</button>' +
       '<button class="btn" type="button" data-toggle-list aria-pressed="' + inList(b, m) + '">' + (inList(b, m) ? "In my list" : "Add to my list") + "</button></div>" +
       '<p class="price-links" data-slot="links"></p>' +
       '<div data-slot="specs"></div>' +
@@ -412,13 +412,13 @@
     if (ctx && ctx.model) {
       var label = ctx.brand.name + " " + ctx.model.name + (ctx.variant && (ctx.model.variants || []).length > 1 ? " (" + ctx.variant.name + ")" : "");
       subject = "Question about the " + label;
-      lines = ["Hi Tim,", "", "I would like to know more about the " + label + "."];
+      lines = ["Hi,", "", "I would like to know more about the " + label + "."];
     } else if (ctx && ctx.list) {
       subject = "My simulator list";
-      lines = ["Hi Tim,", "", "These are the models I am interested in:"].concat(listLines());
+      lines = ["Hi,", "", "These are the models I am interested in:"].concat(listLines());
     } else {
       subject = "Racing simulators";
-      lines = ["Hi Tim,", ""];
+      lines = ["Hi,", ""];
     }
     if (state.event) lines.push("", "We met at " + state.event + ".");
     lines.push("", "Sent from the SimDrive showroom");
@@ -427,18 +427,17 @@
   function contactRows(ctx) {
     var msg = messageFor(ctx);
     var mailto = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(msg.subject) + "&body=" + encodeURIComponent(msg.body);
-    var sms = "sms:" + CONTACT.phone + "?&body=" + encodeURIComponent(msg.body.replace(/\n+/g, " ").replace("Hi Tim, ", "Hi Tim. "));
+    var sms = "sms:" + CONTACT.phone + "?&body=" + encodeURIComponent(msg.body.replace(/\n+/g, " ").replace("Hi, ", "Hi. "));
     return '<ul class="rows">' +
-      '<li><a href="' + esc(mailto) + '">' + ICON.mail + '<span class="row-main"><strong>Email Tim</strong><span>' + esc(CONTACT.email) + "</span></span></a></li>" +
-      '<li><a href="' + esc(sms) + '">' + ICON.text + '<span class="row-main"><strong>Text Tim</strong><span>' + esc(CONTACT.phoneShown) + "</span></span></a></li>" +
-      '<li><a href="tel:' + CONTACT.phone + '">' + ICON.phone + '<span class="row-main"><strong>Call Tim</strong><span>' + esc(CONTACT.phoneShown) + "</span></span></a></li>" +
-      '<li><a href="' + CONTACT.vcf + '">' + ICON.save + '<span class="row-main"><strong>Save contact</strong><span>Name, phone, email and website</span></span></a></li>' +
+      '<li><a href="' + esc(mailto) + '">' + ICON.mail + '<span class="row-main"><strong>Email us</strong><span>' + esc(CONTACT.email) + "</span></span></a></li>" +
+      '<li><a href="' + esc(sms) + '">' + ICON.text + '<span class="row-main"><strong>Text us</strong><span>' + esc(CONTACT.phoneShown) + "</span></span></a></li>" +
+      '<li><a href="tel:' + CONTACT.phone + '">' + ICON.phone + '<span class="row-main"><strong>Call us</strong><span>' + esc(CONTACT.phoneShown) + "</span></span></a></li>" +
       '<li><a href="' + CONTACT.store + '" target="_blank" rel="noopener">' + ICON.store + '<span class="row-main"><strong>Visit the store</strong><span>simdriveperformance.com</span></span></a></li>' +
       "</ul>";
   }
   function openContact(ctx) {
-    var title = ctx && ctx.model ? "Ask about the " + ctx.model.name : "Contact Tim";
-    var lead = ctx && ctx.model ? "Your message names this model, so Tim knows what you saw." : "Tim Ignatyev, founder of SimDrive Performance.";
+    var title = ctx && ctx.model ? "Ask about the " + ctx.model.name : "Contact us";
+    var lead = ctx && ctx.model ? "Your message names this model, so we know what you saw." : "SimDrive Performance. Authorized seller of VRX and DOF Reality motion simulators.";
     showLayer('<div class="scrim" data-close></div><section class="panel" role="dialog" aria-modal="true" aria-labelledby="p-title">' +
       '<div class="panel-head"><h2 id="p-title">' + esc(title) + '</h2><button class="round" type="button" data-close aria-label="Close">' + ICON.close + "</button></div>" +
       "<p>" + esc(lead) + "</p>" + contactRows(ctx) + "</section>", ctx && ctx.model ? "contact-over" : "contact");
@@ -455,8 +454,8 @@
     showLayer('<div class="scrim" data-close></div><section class="panel" role="dialog" aria-modal="true" aria-labelledby="l-title">' +
       '<div class="panel-head"><h2 id="l-title">My list</h2><button class="round" type="button" data-close aria-label="Close">' + ICON.close + "</button></div>" +
       (state.list.length
-        ? items + '<p style="margin-top:14px">Send it to Tim and he will come back with options and prices in writing.</p>' + contactRows({ list: true })
-        : "<p>Tap \"Add to my list\" on any model to keep it here. Then send the list to Tim in one message.</p>") +
+        ? items + '<p style="margin-top:14px">Send it to us and we will come back with options and prices in writing.</p>' + contactRows({ list: true })
+        : "<p>Tap \"Add to my list\" on any model to keep it here. Then send it to us in one message.</p>") +
       "</section>", "list");
     $layer.querySelector(".panel").addEventListener("click", function (e) {
       var t = e.target.closest("[data-remove]");

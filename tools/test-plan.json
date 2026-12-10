@@ -1,0 +1,289 @@
+{
+ "port": 8765,
+ "shots": [
+  {
+   "name": "card-390",
+   "path": "/",
+   "w": 390,
+   "h": 844,
+   "dpr": 2,
+   "full": true,
+   "wait": 1200
+  },
+  {
+   "name": "card-qr",
+   "path": "/",
+   "w": 390,
+   "h": 844,
+   "dpr": 2,
+   "js": "document.getElementById('qr-open').click()",
+   "wait": 800
+  },
+  {
+   "name": "card-pit",
+   "path": "/?theme=pit",
+   "w": 390,
+   "h": 844,
+   "dpr": 2,
+   "full": true,
+   "wait": 1200
+  },
+  {
+   "name": "card-1280",
+   "path": "/?theme=alu",
+   "w": 1280,
+   "h": 900,
+   "dpr": 1,
+   "mobile": false,
+   "wait": 1000
+  },
+  {
+   "name": "s-home-390",
+   "path": "/showroom/?theme=alu",
+   "w": 390,
+   "h": 844,
+   "full": true,
+   "wait": 2500
+  },
+  {
+   "name": "s-home-venue-390",
+   "path": "/showroom/?v=venue",
+   "w": 390,
+   "h": 844,
+   "full": true,
+   "wait": 1500
+  },
+  {
+   "name": "s-vrx-390",
+   "path": "/showroom/?v=all#/vrx",
+   "w": 390,
+   "h": 844,
+   "full": true,
+   "wait": 1800
+  },
+  {
+   "name": "s-vrx-model-390",
+   "path": "/showroom/#/vrx",
+   "w": 390,
+   "h": 844,
+   "wait": 1200,
+   "js": "location.hash='#/vrx/'+document.querySelector('.tile').dataset.model",
+   "after": 1800
+  },
+  {
+   "name": "s-vrx-model-specs-390",
+   "w": 390,
+   "h": 844,
+   "wait": 200,
+   "js": "document.querySelector('.sheet').scrollTo(0, 900)",
+   "after": 700
+  },
+  {
+   "name": "s-vrx-model-swipe-390",
+   "w": 390,
+   "h": 844,
+   "wait": 200,
+   "js": "document.querySelector('.sheet').scrollTo(0,0); document.querySelector('[data-step=\"1\"]').click(); document.querySelector('.gallery').scrollTo({left: document.querySelector('.gallery').clientWidth})",
+   "after": 1200
+  },
+  {
+   "name": "s-dof-390",
+   "path": "/showroom/#/dof",
+   "w": 390,
+   "h": 844,
+   "full": true,
+   "wait": 2500
+  },
+  {
+   "name": "s-dof-model-390",
+   "path": "/showroom/#/dof",
+   "w": 390,
+   "h": 844,
+   "wait": 1500,
+   "js": "location.hash='#/dof/'+document.querySelector('.tile').dataset.model",
+   "after": 2500
+  },
+  {
+   "name": "s-dof-model-specs-390",
+   "w": 390,
+   "h": 844,
+   "wait": 200,
+   "js": "document.querySelector('[data-toggle-list]').click(); document.querySelector('.sheet').scrollTo(0, 800)",
+   "after": 700
+  },
+  {
+   "name": "s-list-390",
+   "path": "/showroom/#/list",
+   "w": 390,
+   "h": 844,
+   "wait": 1500
+  },
+  {
+   "name": "s-tim-390",
+   "path": "/showroom/#/tim",
+   "w": 390,
+   "h": 844,
+   "wait": 1500
+  },
+  {
+   "name": "s-trak-390",
+   "path": "/showroom/#/trak-racer",
+   "w": 390,
+   "h": 844,
+   "full": true,
+   "wait": 2000
+  },
+  {
+   "name": "s-nlr-390",
+   "path": "/showroom/#/nlr",
+   "w": 390,
+   "h": 844,
+   "full": true,
+   "wait": 2000
+  },
+  {
+   "name": "s-home-1280",
+   "path": "/showroom/#/",
+   "w": 1280,
+   "h": 900,
+   "dpr": 1,
+   "mobile": false,
+   "wait": 1500
+  },
+  {
+   "name": "s-vrx-1280",
+   "path": "/showroom/#/vrx",
+   "w": 1280,
+   "h": 900,
+   "dpr": 1,
+   "mobile": false,
+   "full": true,
+   "wait": 1800
+  },
+  {
+   "name": "s-vrx-model-1280",
+   "path": "/showroom/#/vrx",
+   "w": 1280,
+   "h": 900,
+   "dpr": 1,
+   "mobile": false,
+   "wait": 1200,
+   "js": "location.hash='#/vrx/'+document.querySelector('.tile').dataset.model",
+   "after": 2000
+  },
+  {
+   "name": "s-dof-model-820",
+   "path": "/showroom/#/dof",
+   "w": 820,
+   "h": 1180,
+   "dpr": 1,
+   "mobile": true,
+   "wait": 1200,
+   "js": "location.hash='#/dof/'+document.querySelectorAll('.tile')[1].dataset.model",
+   "after": 2000
+  },
+  {
+   "name": "s-home-pit-390",
+   "path": "/showroom/?theme=pit#/",
+   "w": 390,
+   "h": 844,
+   "full": true,
+   "wait": 1800
+  },
+  {
+   "name": "s-dof-model-pit-390",
+   "path": "/showroom/#/dof",
+   "w": 390,
+   "h": 844,
+   "wait": 1500,
+   "js": "location.hash='#/dof/'+document.querySelector('.tile').dataset.model",
+   "after": 2000
+  },
+  {
+   "name": "o-warm-card",
+   "path": "/",
+   "w": 390,
+   "h": 844,
+   "wait": 2500
+  },
+  {
+   "name": "o-warm-show",
+   "path": "/showroom/#/vrx",
+   "w": 390,
+   "h": 844,
+   "wait": 4000,
+   "js": "navigator.serviceWorker.ready.then(r => caches.keys()).then(k => Promise.all(k.map(n => caches.open(n).then(c => c.keys()).then(x => n + ':' + x.length)))).then(a => JSON.stringify({ctrl: !!navigator.serviceWorker.controller, caches: a}))",
+   "after": 500
+  },
+  {
+   "name": "o-off-card",
+   "path": "/",
+   "w": 390,
+   "h": 844,
+   "serverDown": true,
+   "wait": 1500
+  },
+  {
+   "name": "o-off-dof",
+   "path": "/showroom/#/dof",
+   "w": 390,
+   "h": 844,
+   "serverDown": true,
+   "wait": 2500,
+   "js": "JSON.stringify({tiles: document.querySelectorAll('.tile').length, broken: [...document.querySelectorAll('.tile img')].filter(i => i.complete && i.naturalWidth === 0).length})"
+  },
+  {
+   "name": "o-off-model",
+   "path": "/showroom/#/nlr",
+   "w": 390,
+   "h": 844,
+   "serverDown": true,
+   "wait": 2000,
+   "js": "location.hash='#/nlr/motion-v3'",
+   "after": 2000
+  },
+  {
+   "name": "o-home-fixed",
+   "path": "/showroom/#/",
+   "w": 390,
+   "h": 844,
+   "wait": 2000
+  },
+  {
+   "name": "o-nlr-fixed",
+   "path": "/showroom/#/nlr",
+   "w": 390,
+   "h": 844,
+   "full": true,
+   "wait": 2000
+  },
+  {
+   "name": "o-vrx-model-1280",
+   "path": "/showroom/#/vrx/raceroom-2",
+   "w": 1280,
+   "h": 900,
+   "dpr": 1,
+   "mobile": false,
+   "wait": 2500
+  },
+  {
+   "name": "o-vrx-model-scroll-1280",
+   "w": 1280,
+   "h": 900,
+   "dpr": 1,
+   "mobile": false,
+   "wait": 200,
+   "js": "document.querySelector('.sheet').scrollTo(0, 700)",
+   "after": 600
+  },
+  {
+   "name": "o-ask",
+   "path": "/showroom/#/dof/h4",
+   "w": 390,
+   "h": 844,
+   "wait": 2500,
+   "js": "document.querySelector('[data-ask]').click()",
+   "after": 800
+  }
+ ]
+}

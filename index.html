@@ -1,272 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Defense-in-depth: this CSP blocks ALL network loads (images, fonts, fetch,
-     frames, media). Only the inline style/script below may run. Anchor-tag
-     downloads (the vCard Blob) are not fetch directives, so they still work. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex">
-<title>Tim Ignatyev — Sim Drive Performance</title>
-<style>
-  :root {
-    --bg: #0b0d10;
-    --surface: #14171c;
-    --line: #262b33;
-    --text: #f4f5f7;
-    --muted: #9aa3af;
-    --red: #c0392b;
-    --red-bright: #e04a3a;
-    --gold: #d4af6a;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100dvh;
-    padding: 16px;
-    -webkit-font-smoothing: antialiased;
-  }
-  .card {
-    width: 100%;
-    max-width: 420px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 28px 24px 24px;
-    text-align: center;
-  }
-  .stripe {
-    height: 4px;
-    width: 64px;
-    margin: 0 auto 20px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--red) 0 70%, var(--gold) 70% 100%);
-  }
-  .monogram {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 14px;
-    border-radius: 50%;
-    border: 2px solid var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 22px;
-    letter-spacing: 1px;
-    color: var(--gold);
-  }
-  h1 { font-size: clamp(24px, 6vw, 28px); font-weight: 800; letter-spacing: 0.3px; }
-  .biz { font-size: 17px; font-weight: 600; color: var(--gold); margin-top: 2px; text-transform: uppercase; letter-spacing: 1.5px; }
-  .title { font-size: 15px; color: var(--muted); margin-top: 2px; margin-bottom: 20px; }
-  .contact-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 48px;
-    padding: 0 14px;
-    margin-bottom: 10px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 16px;
-    transition: border-color 200ms, background-color 200ms;
-  }
-  .contact-row:hover { border-color: var(--gold); }
-  .contact-row svg { flex: none; width: 20px; height: 20px; stroke: var(--gold); }
-  .contact-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 50px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background-color 200ms, border-color 200ms;
-  }
-  .btn svg { width: 20px; height: 20px; }
-  .btn-primary {
-    background: var(--red);
-    color: #fff;
-    border: none;
-    margin-top: 6px;
-    font-family: inherit;
-  }
-  .btn-primary:hover { background: var(--red-bright); }
-  .btn-secondary {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--line);
-    margin-top: 10px;
-  }
-  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
-  .btn-secondary:hover svg { stroke: var(--gold); }
-  .btn-secondary svg { stroke: var(--text); transition: stroke 200ms; }
-  .action-row { display: flex; gap: 10px; margin-top: 10px; }
-  .action-row .btn-secondary { margin-top: 0; }
-  .action-row .btn-store { flex: 1; }
-  .btn-qr { flex: 0 0 54px; }
-  .qr-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background: rgba(11, 13, 16, 0.94);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    cursor: pointer;
-  }
-  .qr-overlay[hidden] { display: none; }
-  .qr-box {
-    background: #fff;
-    border-radius: 16px;
-    padding: 22px;
-    width: 100%;
-    max-width: 320px;
-    text-align: center;
-  }
-  .qr-box svg { display: block; width: 100%; height: auto; }
-  .qr-box p { color: #0b0d10; font-size: 15px; font-weight: 600; margin-top: 14px; }
-  .qr-box small { display: block; color: #5b6470; font-size: 13px; margin-top: 4px; }
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-  }
-  .saved-note {
-    font-size: 14px;
-    color: var(--gold);
-    margin-top: 10px;
-    min-height: 21px;
-    visibility: hidden;
-  }
-  .saved-note.show { visibility: visible; }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
-  @media (max-height: 620px) {
-    .monogram { display: none; }
-    .card { padding-top: 22px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#e9ecee">
+  <title>Tim Ignatyev | SimDrive Performance</title>
+  <meta name="description" content="Tim Ignatyev, founder of SimDrive Performance. Commercial and home racing simulators.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="preload" href="fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/card.css">
 </head>
 <body>
-  <main class="card">
-    <div class="stripe" aria-hidden="true"></div>
-    <div class="monogram" aria-hidden="true">SD</div>
-    <h1>Tim Ignatyev</h1>
-    <p class="biz">Sim Drive Performance</p>
-    <p class="title">Owner</p>
+  <main class="card" id="card">
+    <p class="card-mark"><span class="mark-word">SimDrive</span> <span class="mark-sub">Performance</span></p>
 
-    <a class="contact-row" href="mailto:tim@simdriveperformance.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
-      <span>tim@simdriveperformance.com</span>
-    </a>
+    <h1 class="card-name badge-type"><span>Tim</span> <span>Ignatyev</span></h1>
+    <p class="card-role">Founder, SimDrive Performance</p>
+    <p class="card-line">Commercial and home racing simulators</p>
 
-    <a class="contact-row" href="tel:+19526495710">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      <span>(952) 649-5710</span>
-    </a>
-
-    <button id="save-contact" class="btn btn-primary" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-      Add to Contacts
-    </button>
-    <p id="saved-note" class="saved-note" role="status">Contact file downloaded — open it to save.</p>
-
-    <div class="action-row">
-      <a class="btn btn-secondary btn-store" href="https://simdriveperformance.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        Visit the Store
+    <div class="card-actions">
+      <a class="btn btn-primary btn-block" id="save" href="tim.vcf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+        Save contact
       </a>
-      <button id="show-qr" class="btn btn-secondary btn-qr" type="button" aria-label="Show QR code that adds this contact">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
-      </button>
+      <p class="save-hint" id="save-hint" hidden>Tap Open, then Save, to add Tim to your contacts.</p>
+      <a class="btn btn-block" href="showroom/">See the lineup</a>
     </div>
+
+    <p class="card-about">I help venues and home drivers choose, configure and order racing simulators, from one rig to a full room. Authorized seller of VRX and DOF Reality motion simulators.</p>
+
+    <ul class="card-rows">
+      <li><a href="tel:+19526495710"><span class="k">Call</span><span class="v num">(952) 649-5710</span></a></li>
+      <li><a href="sms:+19526495710"><span class="k">Text</span><span class="v num">(952) 649-5710</span></a></li>
+      <li><a href="mailto:tim@simdriveperformance.com"><span class="k">Email</span><span class="v">tim@simdriveperformance.com</span></a></li>
+      <li><a href="https://simdriveperformance.com" rel="noopener"><span class="k">Store</span><span class="v">simdriveperformance.com</span></a></li>
+    </ul>
+
+    <section class="card-brands" aria-labelledby="brands-h">
+      <h2 id="brands-h">Brands I sell</h2>
+      <ul>
+        <li><a href="showroom/#/vrx"><img src="showroom/media/vrx/logo.png" alt="VRX" width="640" height="241"></a></li>
+        <li><a href="showroom/#/dof"><img src="showroom/media/dof/logo.svg" alt="DOF Reality" width="212" height="20"></a></li>
+        <li><a href="showroom/#/trak-racer"><img src="showroom/media/trak-racer/logo.png" alt="Trak Racer" width="380" height="88"></a></li>
+        <li><a href="showroom/#/nlr"><img src="showroom/media/nlr/logo.svg" alt="Next Level Racing" width="101" height="44"></a></li>
+      </ul>
+    </section>
+
+    <button class="qr-open" type="button" id="qr-open">Show my QR code</button>
   </main>
 
-  <!-- Offline QR: inline SVG of the vCard (regenerate via build-qr.mjs ->
-       output/qr-vcard.svg if the contact data ever changes). The white box
-       supplies the quiet zone the camera needs. Tap anywhere to close. -->
-  <div id="qr-overlay" class="qr-overlay" role="dialog" aria-modal="true" aria-label="Contact QR code" hidden>
-    <div class="qr-box">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 61 61" shape-rendering="crispEdges" role="img" aria-label="QR code containing Tim Ignatyev's contact card"><path fill="#ffffff" d="M0 0h61v61H0z"/><path stroke="#000000" d="M0 0.5h7m1 0h1m1 0h4m2 0h3m2 0h3m2 0h1m3 0h4m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h2m1 0h7M0 1.5h1m5 0h1m2 0h3m2 0h3m4 0h2m3 0h2m1 0h1m5 0h3m1 0h2m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h4m1 0h5m2 0h4m2 0h2m1 0h5m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h4m1 0h1m1 0h1m2 0h3m1 0h3m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h1m2 0h2m1 0h4m2 0h5m2 0h4m2 0h5m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m3 0h1m1 0h1m3 0h2m3 0h3m4 0h1m3 0h3m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h3m3 0h1m6 0h2m1 0h1m3 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M0 8.5h1m3 0h1m1 0h3m2 0h1m1 0h8m1 0h1m1 0h1m3 0h8m1 0h1m3 0h1m1 0h1m4 0h3m2 0h5m2 0h1M1 9.5h2m6 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m3 0h5m1 0h1m4 0h3m1 0h2m2 0h3m2 0h1m1 0h2m2 0h1m2 0h1M1 10.5h4m1 0h1m1 0h2m2 0h4m1 0h2m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1M4 11.5h1m4 0h2m2 0h1m1 0h1m1 0h9m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m6 0h2m1 0h1M0 12.5h1m1 0h3m1 0h1m4 0h3m1 0h1m1 0h1m1 0h2m6 0h1m1 0h2m3 0h4m2 0h2m4 0h1m1 0h7m1 0h1m2 0h2M1 13.5h1m3 0h1m2 0h1m1 0h1m3 0h3m1 0h1m2 0h2m1 0h3m1 0h1m2 0h2m5 0h1m2 0h3m2 0h4m5 0h1m1 0h2m1 0h1M0 14.5h1m1 0h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h2m2 0h6m2 0h1m1 0h1m5 0h1m1 0h3m3 0h1m3 0h3m2 0h5M0 15.5h1m2 0h2m2 0h2m2 0h3m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m3 0h3m4 0h4m2 0h1m1 0h1m2 0h1m1 0h2M1 16.5h3m1 0h3m3 0h2m1 0h2m1 0h6m2 0h1m1 0h2m2 0h1m3 0h1m1 0h3m6 0h1m2 0h3m4 0h1m1 0h1m1 0h1M0 17.5h2m1 0h3m2 0h1m1 0h1m1 0h4m1 0h1m3 0h1m2 0h2m3 0h4m4 0h3m1 0h1m1 0h1m3 0h2m1 0h6m1 0h1m1 0h1M1 18.5h3m1 0h2m2 0h3m1 0h2m3 0h4m3 0h3m2 0h2m1 0h1m2 0h1m2 0h3m2 0h2m1 0h1m1 0h1m1 0h6m1 0h1m1 0h1M0 19.5h2m1 0h1m4 0h4m3 0h3m2 0h1m1 0h1m3 0h2m3 0h1m3 0h1m3 0h1m2 0h1m1 0h1m2 0h6m1 0h1m3 0h1m1 0h1M0 20.5h1m1 0h1m3 0h3m3 0h1m1 0h3m2 0h5m6 0h1m1 0h2m4 0h3m1 0h3m5 0h2m1 0h8M0 21.5h1m3 0h1m2 0h1m1 0h1m1 0h2m1 0h4m1 0h1m2 0h2m1 0h2m3 0h1m1 0h1m2 0h3m1 0h1m1 0h6m1 0h3m1 0h1m2 0h3m2 0h1M3 22.5h1m2 0h2m3 0h1m6 0h1m3 0h1m1 0h2m1 0h2m2 0h6m1 0h1m2 0h6m1 0h1m1 0h2m1 0h2m1 0h4M0 23.5h1m4 0h1m1 0h3m1 0h2m2 0h4m2 0h1m1 0h2m4 0h1m2 0h1m2 0h4m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2M0 24.5h1m5 0h3m2 0h4m1 0h3m2 0h2m1 0h1m3 0h3m1 0h1m1 0h1m2 0h1m4 0h3m3 0h1m1 0h1m1 0h2m2 0h2m1 0h1M0 25.5h1m2 0h3m4 0h1m1 0h3m2 0h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m4 0h1m1 0h2m1 0h2m2 0h1M2 26.5h1m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m3 0h7m1 0h1m2 0h1m2 0h4m4 0h2m1 0h2m1 0h1m3 0h3m1 0h1m1 0h4M3 27.5h1m1 0h1m1 0h2m1 0h2m4 0h4m1 0h1m2 0h3m1 0h4m1 0h2m2 0h1m2 0h2m2 0h1m1 0h3m6 0h1m2 0h3M2 28.5h1m1 0h5m4 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h7m1 0h2m1 0h1m2 0h3m4 0h2m1 0h6M0 29.5h2m2 0h1m3 0h1m2 0h2m1 0h1m1 0h1m2 0h3m1 0h1m3 0h2m3 0h1m1 0h1m5 0h2m3 0h3m1 0h1m2 0h1m3 0h3M1 30.5h1m1 0h2m1 0h1m1 0h3m2 0h5m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m1 0h1m2 0h1m3 0h1m2 0h3m1 0h1m1 0h2m1 0h2M0 31.5h1m3 0h1m3 0h1m2 0h1m6 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h4m2 0h1m3 0h2m1 0h1M3 32.5h7m3 0h1m3 0h1m1 0h1m1 0h1m2 0h2m2 0h5m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h3m1 0h5m3 0h1M0 33.5h1m2 0h1m3 0h7m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h4m2 0h4m3 0h2m1 0h6M0 34.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h3m1 0h2m4 0h2m7 0h1m2 0h4m5 0h1m2 0h2m2 0h2m1 0h2m2 0h1M1 35.5h2m4 0h1m3 0h1m2 0h1m1 0h2m2 0h1m2 0h2m8 0h1m3 0h3m2 0h1m4 0h3m1 0h1m3 0h1m2 0h3M0 36.5h1m1 0h1m2 0h4m1 0h1m4 0h1m2 0h3m1 0h1m2 0h1m2 0h4m1 0h1m2 0h3m1 0h1m1 0h1m1 0h2m3 0h6m4 0h2M0 37.5h3m5 0h1m1 0h5m1 0h1m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m4 0h2m1 0h2m2 0h1m3 0h3m2 0h1m1 0h2M0 38.5h3m1 0h1m1 0h1m4 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h4m1 0h2m1 0h1m2 0h3m1 0h2m2 0h1m1 0h1m2 0h3m2 0h1m1 0h1M0 39.5h1m2 0h2m5 0h9m2 0h2m2 0h1m1 0h1m1 0h3m3 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h1M2 40.5h1m1 0h1m1 0h1m1 0h1m4 0h3m1 0h2m4 0h4m1 0h1m1 0h1m3 0h3m1 0h2m2 0h2m1 0h1m2 0h2m2 0h2m1 0h1m4 0h1M12 41.5h2m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m5 0h3m4 0h4m2 0h1M0 42.5h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h4m1 0h1m5 0h1m3 0h5m4 0h5m2 0h1m2 0h3m1 0h1m1 0h1m1 0h2M1 43.5h1m1 0h1m5 0h1m1 0h2m1 0h1m4 0h1m1 0h3m1 0h4m3 0h4m5 0h2m1 0h2m1 0h1m1 0h8m1 0h2M0 44.5h1m3 0h1m1 0h1m1 0h4m3 0h5m2 0h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h1m1 0h1m2 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3M0 45.5h1m3 0h1m2 0h1m2 0h2m1 0h1m1 0h4m2 0h1m2 0h2m5 0h2m2 0h9m1 0h2m3 0h1m3 0h2m1 0h1M0 46.5h4m1 0h2m1 0h3m1 0h2m4 0h1m6 0h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h3m2 0h4m2 0h4m1 0h1m1 0h4M1 47.5h3m8 0h1m1 0h3m1 0h2m1 0h2m1 0h1m1 0h5m1 0h1m1 0h1m2 0h1m1 0h3m4 0h1m1 0h2m1 0h1m1 0h4m2 0h1M0 48.5h1m4 0h3m1 0h2m2 0h2m1 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h2m1 0h4M1 49.5h2m4 0h2m2 0h1m1 0h2m1 0h1m1 0h8m1 0h2m1 0h1m1 0h2m3 0h3m3 0h4m1 0h1m1 0h1m1 0h4m1 0h4M2 50.5h5m6 0h1m1 0h2m2 0h1m2 0h3m1 0h1m2 0h1m3 0h2m2 0h1m2 0h4m1 0h1m4 0h1m1 0h1m2 0h2m1 0h1m1 0h1M0 51.5h3m1 0h1m7 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h6m1 0h1m1 0h1m1 0h1m2 0h3m2 0h1m2 0h2m3 0h3M0 52.5h4m2 0h6m2 0h1m1 0h4m1 0h1m1 0h3m2 0h5m2 0h2m2 0h2m2 0h1m2 0h3m1 0h7m1 0h1m1 0h1M8 53.5h3m1 0h2m2 0h2m2 0h1m1 0h4m2 0h1m3 0h4m1 0h2m3 0h1m5 0h5m3 0h5M0 54.5h7m1 0h5m1 0h1m1 0h1m2 0h1m1 0h6m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m3 0h2m3 0h3m1 0h1m1 0h5M0 55.5h1m5 0h1m3 0h1m1 0h1m2 0h2m9 0h3m3 0h2m1 0h1m3 0h2m4 0h1m1 0h3m2 0h1m3 0h1m2 0h2M0 56.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m2 0h1m1 0h2m1 0h1m1 0h8m1 0h1m2 0h1m1 0h1m1 0h2m1 0h3m1 0h8m2 0h2M0 57.5h1m1 0h3m1 0h1m2 0h1m1 0h6m1 0h1m3 0h5m4 0h1m2 0h1m2 0h1m4 0h3m2 0h2m2 0h1m1 0h3m4 0h1M0 58.5h1m1 0h3m1 0h1m3 0h1m2 0h1m5 0h2m1 0h1m2 0h3m2 0h5m1 0h1m1 0h2m1 0h2m1 0h2m2 0h1m3 0h5m2 0h1M0 59.5h1m5 0h1m3 0h3m1 0h1m2 0h2m1 0h1m1 0h1m3 0h3m6 0h2m1 0h3m6 0h6m3 0h1m1 0h3M0 60.5h7m1 0h1m1 0h2m1 0h2m2 0h2m1 0h1m3 0h1m2 0h2m1 0h2m2 0h1m2 0h1m1 0h4m1 0h1m1 0h1m2 0h3m1 0h2m1 0h3m1 0h1"/></svg>
-      <p>Scan to add Tim to your contacts</p>
-      <small>Works offline &middot; tap anywhere to close</small>
+  <div class="qr-layer" id="qr-layer" role="dialog" aria-modal="true" aria-labelledby="qr-title" hidden>
+    <div class="qr-box" tabindex="-1">
+      <h2 id="qr-title">Scan to save Tim's contact</h2>
+      <div class="seg" role="group" aria-label="QR type">
+        <button type="button" data-qr="card" aria-pressed="true">Card link</button>
+        <button type="button" data-qr="vcard" aria-pressed="false">No signal</button>
+      </div>
+      <img id="qr-img" src="assets/qr/qr-card.svg" width="280" height="280" alt="QR code that opens Tim's card">
+      <p id="qr-note">Opens this card and saves the contact.</p>
+      <button class="btn btn-block" type="button" id="qr-close">Close</button>
     </div>
   </div>
 
-<script>
-(function () {
-  "use strict";
-  // ===== CONTACT DATA — single source of truth for the vCard =====
-  var CONTACT = {
-    firstName: "Tim",
-    lastName: "Ignatyev",
-    org: "Sim Drive Performance",
-    title: "Owner",
-    email: "tim@simdriveperformance.com",
-    phone: "+19526495710",
-    url: "https://simdriveperformance.com"
-  };
-
-  function buildVCard(c) {
-    return [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      "N:" + c.lastName + ";" + c.firstName + ";;;",
-      "FN:" + c.firstName + " " + c.lastName,
-      "ORG:" + c.org,
-      "TITLE:" + c.title,
-      "TEL;TYPE=CELL,VOICE:" + c.phone,
-      "EMAIL;TYPE=INTERNET:" + c.email,
-      "URL:" + c.url,
-      "END:VCARD"
-    ].join("\r\n") + "\r\n";
-  }
-
-  document.getElementById("save-contact").addEventListener("click", function () {
-    var blob = new Blob([buildVCard(CONTACT)], { type: "text/vcard;charset=utf-8" });
-    var blobUrl = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = blobUrl;
-    a.download = "Tim-Ignatyev-Sim-Drive-Performance.vcf";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(blobUrl);
-    document.getElementById("saved-note").classList.add("show");
-  });
-
-  var overlay = document.getElementById("qr-overlay");
-  document.getElementById("show-qr").addEventListener("click", function () {
-    overlay.hidden = false;
-  });
-  overlay.addEventListener("click", function () {
-    overlay.hidden = true;
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !overlay.hidden) {
-      overlay.hidden = true;
-    }
-  });
-})();
-</script>
+  <script src="assets/card.js" defer></script>
 </body>
 </html>

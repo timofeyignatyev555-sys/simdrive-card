@@ -1,66 +1,59 @@
-# C1 — Digital Contact Card (Sim Drive Performance)
+# SimDrive card + showroom
 
-Single-file digital business card for trade-show networking, plus two QR codes.
+Two pages on one small static site (GitHub Pages, repo `simdrive-card`, branch `master` is live):
 
-## Files
+- **Card**: https://card.simdriveperformance.com/ . Tim's digital business card. Scanning the expo QR (`?s=1`) opens the card and, on an iPhone, the "Create New Contact" sheet.
+- **Showroom**: https://card.simdriveperformance.com/showroom/ . Private lineup for prospects: brand logos, filter (All / For venues / For home), model tiles, model sheet with swipe photos, videos and specs in 8 groups, live store prices, "My list", "Ask Tim about this".
 
-| File | Purpose |
-|------|---------|
-| `index.html` | The card. Fully self-contained — all CSS/JS inline, zero network calls. |
-| `output/qr-page.png` | 1200×1200 QR encoding the hosted card URL. Print this on signage/cards. |
-| `output/qr-vcard.png` | 1200×1200 QR encoding the full vCard. **Offline fallback** — scanning it saves the contact with no internet at all. |
-| `build-qr.mjs` | Regenerates both QRs. Edit `PAGE_URL` at the top, then `node build-qr.mjs`. |
+No trackers, no backend, no cookies. Works offline after the first visit (service worker). Every page has `noindex`. The repo is PUBLIC: never commit dealer prices, supplier terms, price sheets, PDFs, docx or raw photo libraries.
 
-> The vCard contact data lives in **three places** that must stay in sync if you
-> ever edit it: the `CONTACT` object in `index.html`, the one in `build-qr.mjs`,
-> and the inline QR SVG in `index.html`'s overlay (regenerate with
-> `node build-qr.mjs`, then paste `output/qr-vcard.svg` over the SVG inside
-> `<div class="qr-box">`).
+## Where things live
 
-## Hosting — Option A: GitHub Pages (recommended — you already use it for IronForge)
+| Path | What |
+|---|---|
+| `card/contact.json` | THE one contact source (name, title, phone, email, links). |
+| `index.html`, `assets/card.*` | Card page. `AUTO_VCARD` in `assets/card.js` turns the iPhone auto contact sheet on or off. |
+| `tim.vcf` | Built contact file (from `contact.json`). |
+| `assets/qr/*.svg` | Built QR codes shown on the pages. |
+| `showroom/index.html`, `app.js`, `app.css` | Showroom app. Renders only from `catalog.json`. |
+| `showroom/catalog.json` | Built catalog (brands, models, prices, specs). Contract: `tools/CATALOG-SPEC.md`. |
+| `showroom/media/` | Built web images and video loops. |
+| `assets/site.css`, `assets/theme.js`, `fonts/` | Shared look (Archivo font, OFL). Looks: `alu` (light, default) and `pit` (dark). `?theme=pit` saves a look on one device. |
+| `sw.js` | Built service worker (from `tools/sw.template.js`). |
+| `_src/`, `_private/`, `output/`, `.tmp/` | Git-ignored: raw downloads, private numbers, print files, test screenshots. |
 
-1. Create a new **public** repo, e.g. `simdrive-card`, containing just `index.html`.
-   ```
-   cd ~/Projects/sim-drive/contact-card
-   git init && git add index.html && git commit -m "Digital contact card"
-   gh repo create simdrive-card --public --source . --push
-   ```
-2. On GitHub: **Settings → Pages → Source: Deploy from a branch → `master` / root → Save.**
-   The card is now live at `https://<your-username>.github.io/simdrive-card/`.
-3. **Point it at your real domain** (`card.simdriveperformance.com`):
-   - In your DNS (GoDaddy, where simdriveperformance.com lives), add:
-     - Type: `CNAME`, Name: `card`, Value: `<your-username>.github.io`, TTL: 1 hour
-   - Back on GitHub: **Settings → Pages → Custom domain** → enter
-     `card.simdriveperformance.com` → Save → wait for the DNS check, then tick
-     **Enforce HTTPS** (cert issues automatically, can take ~15 min).
-4. Update `PAGE_URL` in `build-qr.mjs` to `https://card.simdriveperformance.com/`,
-   re-run `node build-qr.mjs`, and print the fresh `qr-page.png`.
+## Rebuild (after any change)
 
-## Hosting — Option B: Cloudflare Pages
+```
+node tools/build-card.mjs        # tim.vcf, QR codes (read back to prove they scan), icons, iPhone lock screen in output/
+node tools/build-catalog.mjs     # photos + catalog.json  (add --with-vrx-estimates ONLY after Tim's go, see below)
+node tools/check.mjs             # fails on missing photos/alt text, em dashes, "maker", VRX numbers, DOF Pro weight
+node tools/build-sw.mjs          # service worker, run LAST (it hashes everything it precaches)
+node tools/shoot.mjs <plan.json> # optional: local server + headless Chrome screenshots into .tmp/shots
+```
 
-1. Go to https://dash.cloudflare.com → **Workers & Pages → Create → Pages →
-   Upload assets** (no git needed). Upload `index.html`. Name the project
-   `simdrive-card` → it deploys to `https://simdrive-card.pages.dev`.
-2. Custom domain: in the Pages project → **Custom domains → Set up a custom
-   domain** → `card.simdriveperformance.com`.
-   - If the domain's DNS is **on Cloudflare**, it adds the record automatically.
-   - If DNS is on **GoDaddy**, Cloudflare shows you a CNAME to add there:
-     Type `CNAME`, Name `card`, Value `simdrive-card.pages.dev`.
-3. Update `PAGE_URL` in `build-qr.mjs` and re-run it, same as above.
+## Change Tim's details
 
-### Subdomain vs. subpath
+Edit `card/contact.json`, update the same values in `index.html` (the build stops if they differ), then rebuild. Reprint anything made from `output/`.
 
-A subdomain (`card.simdriveperformance.com`) is the right call: it's one CNAME
-record and the URL still visibly carries your store domain when a vendor scans
-the QR. A subpath (`simdriveperformance.com/card`) would have to be served by
-Shopify itself — Shopify can't proxy a path to an external static host, so
-you'd be stuck rebuilding the card as a Shopify page and lose the
-zero-tracking guarantee (Shopify injects its own analytics into store pages).
+## Add a brand (when a new supplier is signed)
 
-## Trade-show tips
+1. Put its complete rigs in the Shopify store first (the showroom reads live prices from the store by product handle).
+2. In the catalog build, add the brand (id, name, logo, tagline, about, store link) and its models, following `tools/CATALOG-SPEC.md`: `use` venue/home, `commercial` yes/ask/no, `price` `{mode:"live", handle}` or `{mode:"quote"}`, specs only from the store page or the brand's own writing, each with a `source`.
+3. Rebuild, run `check.mjs`, look at the screenshots, publish.
 
-- Print `qr-vcard.png` somewhere on your table as the no-signal backup — it
-  needs zero internet on either phone.
-- Test both QRs with iPhone **and** Android camera apps before the show.
-- iPhone scans of the vCard QR open straight into "Add to Contacts"; Android
-  behavior varies by camera app but all major ones handle `BEGIN:VCARD`.
+## VRX prices (MAP risk)
+
+VRX's MAP policy is zero tolerance on public channels. The VRX 2024 list figures live only in `_private/vrx-estimates.json` (never committed). The default build shows "Quote only" for every VRX model. `--with-vrx-estimates` writes "Estimated $X" into the public catalog: use it only after Tim decides (ideally with VRX's written OK).
+
+## Publish
+
+Work on a branch. Tim says yes, then merge to `master` and push. GitHub Pages rebuilds in about a minute. Check: card and showroom return 200, `curl -I https://card.simdriveperformance.com/tim.vcf` shows `text/vcard` (or `text/x-vcard`), one phone-size look at both pages. The printed QR from June (`https://card.simdriveperformance.com/`) keeps working; it just skips the auto contact sheet.
+
+## Real-phone test (10 minutes, before an expo)
+
+1. iPhone camera scan of the card QR: the page shows, the contact sheet opens by itself, "Create New Contact" saves name, company, title, phone, email, both links. If a download prompt shows instead, set `AUTO_VCARD = false`.
+2. Same with Chrome as the iPhone's default browser.
+3. Android Chrome: "Save contact", then Open, imports the contact.
+4. Airplane mode after one visit: card and showroom still open.
+5. "No signal" QR saves the contact with both phones offline.

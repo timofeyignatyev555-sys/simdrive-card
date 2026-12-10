@@ -1,0 +1,49 @@
+/* Digital business card. Tokens live in site.css */
+body { min-height: 100svh; }
+.card {
+  max-width: 34rem; margin: 0 auto;
+  padding: calc(22px + env(safe-area-inset-top)) var(--gutter) calc(36px + env(safe-area-inset-bottom));
+}
+.card-mark { margin: 0 0 clamp(36px, 12vh, 84px); line-height: 1; }
+.mark-word { font-stretch: var(--wide); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.mark-sub { font-size: 0.75rem; color: var(--steel); }
+
+.card-name { margin: 0; font-size: clamp(3rem, 15.5vw, 4.75rem); }
+.card-name span { display: block; }
+.card-role { margin: 18px 0 0; font-size: var(--step-1); font-weight: 600; font-stretch: var(--semi); }
+.card-line { margin: 4px 0 0; color: var(--steel); font-size: var(--step-0); }
+
+.card-actions { display: grid; gap: 10px; margin: 28px 0 0; }
+.save-hint { margin: 0; color: var(--steel); font-size: 0.875rem; text-align: center; }
+
+.card-about { margin: 26px 0 0; color: var(--steel); line-height: 1.5; }
+
+.card-rows { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.card-rows li { border-bottom: 1px solid var(--rule); }
+.card-rows a { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; min-height: 54px; text-decoration: none; }
+.card-rows .k { color: var(--steel); font-size: 0.9375rem; }
+.card-rows .v { font-weight: 540; overflow-wrap: anywhere; }
+
+.card-brands { margin: 28px 0 0; }
+.card-brands h2 { margin: 0 0 10px; font-size: 0.9375rem; font-weight: 560; color: var(--steel); }
+.card-brands ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.card-brands a {
+  display: grid; place-items: center; min-height: 72px; padding: 12px; border-radius: var(--r-plate);
+  background: var(--plate); color: #1c2630; text-decoration: none; text-align: center;
+  font-stretch: var(--wide); font-weight: 680; font-size: 0.9375rem; line-height: 1.1;
+}
+.card-brands img { width: 100%; height: 30px; object-fit: contain; }
+
+.qr-open { margin: 26px auto 0; display: block; background: none; border: 0; color: var(--steel); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; cursor: pointer; }
+
+.qr-layer { position: fixed; inset: 0; z-index: 40; background: var(--scrim); display: grid; place-items: center; padding: 20px; }
+.qr-layer[hidden] { display: none; }
+.qr-box { width: min(360px, 100%); background: #fff; color: #1c2630; border-radius: 20px; padding: 22px; text-align: center; box-shadow: var(--shadow); }
+.qr-box h2 { margin: 0 0 12px; font-size: 1.125rem; font-stretch: var(--semi); }
+.qr-box img { width: 100%; height: auto; margin: 16px 0 10px; image-rendering: pixelated; }
+.qr-box p { margin: 0 0 16px; color: #5b6772; font-size: 0.875rem; }
+.qr-box .btn { border-color: #cdd3d8; color: #1c2630; }
+.seg { display: inline-flex; padding: 4px; gap: 4px; background: #e9ecee; border-radius: var(--r-control); }
+.seg button { min-height: 38px; padding: 0 14px; border: 0; border-radius: var(--r-control); background: transparent; cursor: pointer; font-size: 0.875rem; font-weight: 540; color: #5b6772; }
+.seg button[aria-pressed="true"] { background: #fff; color: #1c2630; box-shadow: 0 1px 2px rgba(28,38,48,0.12); }
+.qr-box:focus { outline: none; }

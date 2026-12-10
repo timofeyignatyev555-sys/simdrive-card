@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://simdriveperformance.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#e9ecee">
+  <title>Showroom | SimDrive Performance</title>
+  <meta name="description" content="Racing simulators from VRX, DOF Reality, Trak Racer and Next Level Racing, through SimDrive Performance.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="preload" href="../fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the lineup</a>
+  <header class="bar" id="bar">
+    <a class="bar-mark" href="#/" aria-label="SimDrive Performance, all brands">
+      <span class="mark-word">SimDrive</span><span class="mark-sub">Performance</span>
+    </a>
+    <nav class="bar-actions" aria-label="Your list and contact">
+      <button class="pill" type="button" data-open="list" aria-label="My list">
+        <span>My list</span><span class="pill-count num" id="list-count" hidden>0</span>
+      </button>
+      <button class="pill pill-ink" type="button" data-open="contact">Contact Tim</button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p class="loading quiet" id="loading">Loading the lineup</p>
+  </main>
+
+  <footer class="foot" id="foot">
+    <p class="foot-name">Tim Ignatyev</p>
+    <p class="quiet">Founder, SimDrive Performance. Authorized seller of VRX and DOF Reality motion simulators.</p>
+    <p class="foot-links">
+      <a href="tel:+19526495710">(952) 649-5710</a>
+      <a href="mailto:tim@simdriveperformance.com">tim@simdriveperformance.com</a>
+      <a href="../tim.vcf">Save contact</a>
+    </p>
+    <p class="quiet foot-small">Brand names and logos belong to their owners. Specs come from each brand's published data; anything not listed is confirmed in your quote.</p>
+  </footer>
+
+  <div class="layer" id="layer" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

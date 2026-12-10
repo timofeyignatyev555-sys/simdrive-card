@@ -1,0 +1,4 @@
+*.vcf -text
+*.webp binary
+*.woff2 binary
+*.mp4 binary

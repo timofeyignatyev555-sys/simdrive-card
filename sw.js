@@ -2,7 +2,7 @@
    Pages, code and catalog: network first, cache as fallback (updates show at once when online).
    Photos, videos, fonts, QR codes, the contact file: cache first.
    Nothing from other sites is touched (live store prices go straight to the network). */
-const VERSION = "fb540422df77";
+const VERSION = "27bf4d37fe57";
 const SHELL = "sd-shell-" + VERSION;
 const MEDIA = "sd-media-v1";
 const PRECACHE = [
@@ -23,6 +23,7 @@ const PRECACHE = [
   "fonts/archivo-latin-var.woff2",
   "showroom/",
   "showroom/index.html",
+  "showroom/manifest.webmanifest",
   "showroom/app.js",
   "showroom/app.css",
   "showroom/catalog.json",

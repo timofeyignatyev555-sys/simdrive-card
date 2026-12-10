@@ -14,7 +14,7 @@ const shell = [
   "assets/icon.svg", "assets/icon-180.png", "assets/icon-512.png",
   "assets/qr/qr-card.svg", "assets/qr/qr-showroom.svg", "assets/qr/qr-vcard.svg",
   "fonts/archivo-latin-var.woff2",
-  "showroom/", "showroom/index.html", "showroom/app.js", "showroom/app.css", "showroom/catalog.json"
+  "showroom/", "showroom/index.html", "showroom/manifest.webmanifest", "showroom/app.js", "showroom/app.css", "showroom/catalog.json"
 ];
 const media = [];
 const catPath = join(root, "showroom/catalog.json");

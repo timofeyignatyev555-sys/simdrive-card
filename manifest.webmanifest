@@ -1,7 +1,9 @@
 {
-  "name": "SimDrive Showroom",
-  "short_name": "SimDrive",
-  "start_url": "./showroom/",
+  "id": "/",
+  "name": "Tim Ignatyev | SimDrive Performance",
+  "short_name": "Tim Ignatyev",
+  "description": "Founder, SimDrive Performance. Commercial and home racing simulators.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#e9ecee",

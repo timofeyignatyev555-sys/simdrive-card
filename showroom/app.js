@@ -15,6 +15,7 @@
 
   var state = {
     cat: null,
+    map3d: null,         // 3d/map.json: which models have a 3D model (null = no 3D buttons)
     filter: "all",
     base: null,          // "home" or a brand id: what is rendered in <main>
     list: [],
@@ -68,6 +69,7 @@
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>',
     save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>',
     store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>',
+    cube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
     play: '<svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(255,255,255,0.92)"/><path d="M26 20l18 12-18 12z" fill="#1c2630"/></svg>'
   };
 
@@ -163,6 +165,18 @@
   }
 
   /* ---------- views ---------- */
+  /* ---------- 3D room entrances (the list of models that have a 3D model is 3d/map.json, copied there by the room's build) ---------- */
+  function view3dFor(b, m) {
+    var bm = state.map3d && state.map3d.brands && state.map3d.brands[b.id]; if (!bm) return null;
+    var entries = m ? bm[m.id] : null; if (m && !entries) return null;
+    if (!m) return Object.keys(bm).length ? { b: b.id, model: "" } : null;
+    var pick = entries.filter(function (e) { return e.open; })[0] || entries[0];
+    return { b: b.id, model: pick.model };
+  }
+  function view3dHref(v) { return "../3d/#b=" + encodeURIComponent(v.b) + (v.model ? "&m=" + encodeURIComponent(v.model) : ""); }
+  function view3dBar(href, label) {
+    return '<p class="view3d"><a class="btn btn-primary" href="' + esc(href) + '">' + ICON.cube + esc(label) + "</a></p>";
+  }
   function filterControl() {
     return '<div class="filter" role="group" aria-label="Show models for">' +
       (state.cat.filters || []).map(function (f) {
@@ -179,8 +193,10 @@
 
   function renderHome() {
     var brands = liveBrands().filter(function (b) { return liveModels(b).some(matches); });
+    var show3d = state.map3d && state.map3d.brands && state.filter !== "home";
     var html = '<section class="intro"><h1>Racing simulators, from one home rig to a full venue room.</h1>' +
       "<p>Authorized seller of VRX and DOF Reality motion simulators. Tap a brand to see every model, its photos and its specs.</p></section>" +
+      (show3d ? view3dBar("../3d/", "See them in your space, in 3D") : "") +
       filterControl() +
       '<div class="brand-grid">' + brands.map(function (b) {
         var n = liveModels(b).filter(matches).length;
@@ -220,6 +236,7 @@
     var html = '<a class="back" href="#/">' + ICON.back + "All brands</a>" +
       '<section class="brand-head">' + logoPlate(b) +
       '<div><h1 class="badge-type">' + esc(b.name) + "</h1><p>" + esc(b.about || b.tagline || "") + "</p></div></section>" +
+      (state.filter !== "home" && view3dFor(b, null) ? view3dBar(view3dHref(view3dFor(b, null)), "See them in your space, in 3D") : "") +
       filterControl() +
       groups.map(function (g) {
         return '<section class="series">' + (groups.length > 1 || g.key !== b.name ? '<h2 class="badge-type">' + esc(g.key) + "</h2>" : "") +
@@ -311,6 +328,7 @@
       '<div class="actions">' +
       '<button class="btn btn-primary" type="button" data-ask>Ask about this model</button>' +
       '<button class="btn" type="button" data-toggle-list aria-pressed="' + inList(b, m) + '">' + (inList(b, m) ? "In my list" : "Add to my list") + "</button></div>" +
+      (view3dFor(b, m) ? view3dBar(view3dHref(view3dFor(b, m)), "See it in your space, in 3D") : "") +
       '<p class="price-links" data-slot="links"></p>' +
       '<div data-slot="specs"></div>' +
       "</div></div></article>";
@@ -652,8 +670,10 @@
     try { state.event = sessionStorage.getItem("sd-event") || ""; } catch (e) {}
     syncCount();
 
+    var map3d = fetch("../3d/map.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     fetch("catalog.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("catalog " + r.status); return r.json(); })
+      .then(function (cat) { return map3d.then(function (m) { state.map3d = m; return cat; }); })
       .then(function (cat) {
         state.cat = cat;
         var qb = q.get("b");

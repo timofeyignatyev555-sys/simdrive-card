@@ -139,6 +139,15 @@ export async function runCheck({ quiet = false } = {}) {
     }
   } else warn('catalog has VRX 2024 estimates (Tim\'s go, Dec 10 2026: shown as Estimated, the quote gives the actual amount). Build without --with-vrx-estimates to go back to Quote only.');
 
+  // ---- the 3D room page: copy rules in its own text, and its size
+  for (const f of ['3d/index.html', '3d/map.json']) {
+    const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue;
+    const t = fs.readFileSync(p, 'utf8');
+    if (/[\u2014\u2013]/.test(t)) err(`${f}: dash character (use a comma, colon or full stop)`);
+    if (/maker/i.test(t)) err(`${f}: the word "maker"`);
+  }
+  { let bytes = 0; for (const f of ['3d/index.html', '3d/room.js', '3d/map.json']) { const p = path.join(ROOT, f); if (fs.existsSync(p)) bytes += fs.statSync(p).size; } if (bytes > 1.5 * MB) err(`3d code is ${(bytes / MB).toFixed(2)} MB (limit 1.5)`); }
+
   // ---- media budget and report
   const all = [];
   const walkM = (d) => { if (!fs.existsSync(d)) return; for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walkM(f); else all.push({ f, size: fs.statSync(f).size }); } };
